@@ -1,9 +1,13 @@
 package com.qk.management.service;
 
+import com.qk.entity.Dept;
+
 /**
  * @author ZLJ
  * @date 2025/9/29 10:31
- * @Description 部门业务管理的接口
+ * @Description interfaceForDepartmentalBusinessManagement
  */
+@SuppressWarnings("all")
 public interface DeptService {
+    void addDept(Dept dept);
 }

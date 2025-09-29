@@ -7,7 +7,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
  * @author ZLJ
  * @date 2025/9/27 19:47
  * @ProjectName
- * @Description 轻客关键项目启动类（入口类、引导类）
+ * @Description
  */
 @SpringBootApplication
 public class QkManagementApplication {
