@@ -13,4 +13,6 @@ public interface DeptService {
     void addDept(Dept dept);
 
     PageResult<Dept> page(String name, Integer status, Integer page, Integer pageSize);
+
+    Dept getById(Integer id);
 }

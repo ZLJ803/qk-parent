@@ -4,6 +4,7 @@ import com.qk.entity.Dept;
 import org.apache.ibatis.annotations.Insert;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
+import org.apache.ibatis.annotations.Select;
 
 import java.util.List;
 
@@ -27,4 +28,7 @@ public interface DeptMapper {
             @Param("status") Integer status,
             @Param("offset") Integer offset,
             @Param("pageSize") Integer pageSize);
+
+    @Select("select * from dept where id = #{id}")
+    Dept selectById(Integer id);
 }

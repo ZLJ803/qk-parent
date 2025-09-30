@@ -28,6 +28,13 @@ public class DeptServiceImpl implements DeptService {
         List<Dept> rows =deptMapper.selectByPage(name,status,offset,pageSize);
         return PageResult.<Dept>builder().total(total).rows(rows).build();
     }
+
+    @Override
+    public Dept getById(Integer id) {
+        Dept dept = deptMapper.selectById(id);
+        return dept;
+    }
+
     @Override
     public void addDept(Dept dept) {
         dept.setCreateTime(LocalDateTime.now());
