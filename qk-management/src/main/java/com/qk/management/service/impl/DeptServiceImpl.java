@@ -1,5 +1,7 @@
 package com.qk.management.service.impl;
 
+import com.github.pagehelper.Page;
+import com.github.pagehelper.PageHelper;
 import com.qk.common.PageResult;
 import com.qk.entity.Dept;
 import com.qk.management.mapper.DeptMapper;
@@ -23,10 +25,14 @@ public class DeptServiceImpl implements DeptService {
 
     @Override
     public PageResult<Dept> page(String name, Integer status, Integer page, Integer pageSize) {
-        Integer total = deptMapper.count(name,status);
-        Integer offset = (page-1)*pageSize;
-        List<Dept> rows =deptMapper.selectByPage(name,status,offset,pageSize);
-        return PageResult.<Dept>builder().total(total).rows(rows).build();
+        PageHelper.startPage(page,pageSize);
+        List<Dept> list = deptMapper.list(name, status);
+        Page<Dept> rs =  (Page<Dept>) list;
+        return PageResult.<Dept>builder()
+                .total(new Long(rs.getTotal()).intValue())
+                .rows(rs.getResult())
+                .build();
+
     }
     @Override
     public void addDept(Dept dept) {
