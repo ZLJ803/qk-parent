@@ -42,6 +42,11 @@ public class DeptServiceImpl implements DeptService {
     }
 
     @Override
+    public void deleteById(Integer id) {
+        deptMapper.deleteById(id);
+    }
+
+    @Override
     public void addDept(Dept dept) {
         dept.setCreateTime(LocalDateTime.now());
         dept.setUpdateTime(LocalDateTime.now());

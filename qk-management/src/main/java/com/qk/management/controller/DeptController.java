@@ -19,6 +19,11 @@ public class DeptController {
     @Autowired
     private DeptService deptService;
 
+    @DeleteMapping("/{id}")
+    public Result deleteById(@PathVariable("id") Integer id){
+        deptService.deleteById(id);
+        return Result.success();
+    }
     @PutMapping
     public Result update(@RequestBody Dept dept){
         deptService.update(dept);

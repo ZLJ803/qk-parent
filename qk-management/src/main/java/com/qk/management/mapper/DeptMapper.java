@@ -32,4 +32,7 @@ public interface DeptMapper {
 
     @Select("select * from dept where id = #{id}")
     Dept selectById(Integer id);
+
+    @Delete("delete from dept where id = #{id}")
+    void deleteById(Integer id);
 }
