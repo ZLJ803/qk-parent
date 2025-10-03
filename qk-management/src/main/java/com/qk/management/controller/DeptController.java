@@ -4,6 +4,7 @@ import com.qk.common.PageResult;
 import com.qk.common.Result;
 import com.qk.entity.Dept;
 import com.qk.management.service.DeptService;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -14,6 +15,7 @@ import org.springframework.web.bind.annotation.*;
  */
 @RestController
 @RequestMapping("/depts")
+@Slf4j
 @SuppressWarnings("all")
 public class DeptController {
     @Autowired
@@ -21,16 +23,19 @@ public class DeptController {
 
     @DeleteMapping("/{id}")
     public Result deleteById(@PathVariable("id") Integer id){
+        log.info("删除部门id:{}",id);
         deptService.deleteById(id);
         return Result.success();
     }
     @PutMapping
     public Result update(@RequestBody Dept dept){
+        log.info("修改部门:{}",dept);
         deptService.update(dept);
         return Result.success();
     }
     @GetMapping("/{id}")
     public Result getById(@PathVariable("id") Integer id){
+        log.info("查询部门id:{}",id);
         Dept dept = deptService.getById(id);
         return Result.success(dept);
     }
@@ -43,10 +48,12 @@ public class DeptController {
             @RequestParam(name="pageSize",required = true,defaultValue = "10") Integer pageSize){
 
         PageResult<Dept> pageResult = deptService.page(name,status,page,pageSize);
+        log.info("分页查询部门,参数:部门名称={},部门状态={},当前页码={},每页大小={}", name, status, page, pageSize);
         return Result.success(pageResult);
     }
     @PostMapping
     public Result addDept(@RequestBody Dept dept) {
+        log.info("新增部门:{}",dept);
         deptService.addDept(dept);
         return Result.success();
     }
