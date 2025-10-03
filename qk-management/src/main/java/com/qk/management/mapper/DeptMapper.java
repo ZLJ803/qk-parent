@@ -1,10 +1,7 @@
 package com.qk.management.mapper;
 
 import com.qk.entity.Dept;
-import org.apache.ibatis.annotations.Insert;
-import org.apache.ibatis.annotations.Mapper;
-import org.apache.ibatis.annotations.Param;
-import org.apache.ibatis.annotations.Select;
+import org.apache.ibatis.annotations.*;
 
 import java.util.List;
 
@@ -16,6 +13,10 @@ import java.util.List;
 @Mapper
 @SuppressWarnings("all")
 public interface DeptMapper {
+
+    @Update("update dept set name = #{name},status = #{status},update_time = #{updateTime} where id = #{id}")
+    void update(Dept dept);
+
     @Insert("insert into dept (name,status,create_time,update_time) values (#{name},#{status},#{createTime},#{updateTime})")
     void insert(Dept dept);
 

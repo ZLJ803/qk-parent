@@ -15,4 +15,6 @@ public interface DeptService {
     PageResult<Dept> page(String name, Integer status, Integer page, Integer pageSize);
 
     Dept getById(Integer id);
+
+    void update(Dept dept);
 }

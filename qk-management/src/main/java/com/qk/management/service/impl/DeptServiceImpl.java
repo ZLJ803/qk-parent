@@ -36,6 +36,12 @@ public class DeptServiceImpl implements DeptService {
     }
 
     @Override
+    public void update(Dept dept) {
+        dept.setUpdateTime(LocalDateTime.now());
+        deptMapper.update(dept);
+    }
+
+    @Override
     public void addDept(Dept dept) {
         dept.setCreateTime(LocalDateTime.now());
         dept.setUpdateTime(LocalDateTime.now());
