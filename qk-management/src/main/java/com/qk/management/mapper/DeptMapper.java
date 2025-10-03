@@ -14,7 +14,7 @@ import java.util.List;
 @SuppressWarnings("all")
 public interface DeptMapper {
 
-    @Update("update dept set name = #{name},status = #{status},update_time = #{updateTime} where id = #{id}")
+    //@Update("update dept set name = #{name},status = #{status},update_time = #{updateTime} where id = #{id}")
     void update(Dept dept);
 
     @Insert("insert into dept (name,status,create_time,update_time) values (#{name},#{status},#{createTime},#{updateTime})")
