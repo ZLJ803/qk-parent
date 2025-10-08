@@ -30,4 +30,7 @@ public interface RoleMapper {
     Integer count(String name);
 
     List<Role> selectByPage(String name, Integer offset, Integer pageSize);
+
+    @Select("select * from role")
+    List<Role> selectAll();
 }

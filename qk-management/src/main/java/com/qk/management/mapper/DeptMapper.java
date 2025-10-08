@@ -35,4 +35,7 @@ public interface DeptMapper {
 
     @Delete("delete from dept where id = #{id}")
     void deleteById(Integer id);
+
+    @Select("select * from dept")
+    List<Dept> selectAll();
 }

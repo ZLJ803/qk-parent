@@ -49,4 +49,9 @@ public class RoleServiceImpl implements RoleService {
         List<Role> rows =roleMapper.selectByPage(name,offset,pageSize);
         return PageResult.<Role>builder().total(total).rows(rows).build();
     }
+
+    @Override
+    public List<Role> selectAll() {
+        return roleMapper.selectAll();
+    }
 }

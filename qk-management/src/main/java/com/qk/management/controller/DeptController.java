@@ -8,6 +8,8 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 /**
  * @author ZLJ
  * @date 2025/9/29 10:31
@@ -56,5 +58,10 @@ public class DeptController {
         log.info("新增部门:{}",dept);
         deptService.addDept(dept);
         return Result.success();
+    }
+    @GetMapping("/list")
+    public Result selectAll(){
+        List<Dept> list = deptService.selectAll();
+        return Result.success(list);
     }
 }

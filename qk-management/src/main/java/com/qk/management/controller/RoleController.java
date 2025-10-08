@@ -9,6 +9,8 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 /**
  * @author ZLJ
  * @date 2025/10/8 13:35
@@ -21,6 +23,11 @@ import org.springframework.web.bind.annotation.*;
 public class RoleController {
     @Autowired
     private RoleService roleService;
+    @GetMapping("/list")
+    public Result selectAll(){
+        List<Role> roles = roleService.selectAll();
+        return Result.success(roles);
+    }
 
     @DeleteMapping("/{id}")
     public Result deleteById(@PathVariable("id") Integer id){
