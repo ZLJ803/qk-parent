@@ -11,6 +11,7 @@ import com.qk.management.mapper.UserMapper;
 import com.qk.management.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.util.DigestUtils;
 
 
 import java.time.LocalDateTime;
@@ -38,7 +39,8 @@ public class UserServiceImpl implements UserService {
         user.setCreateTime(LocalDateTime.now());
         user.setUpdateTime(LocalDateTime.now());
         String rawPassword = new StringBuilder(user.getUsername()).append(DEFAULT_PASSWORD_SUFIX).toString();
-        user.setPassword(rawPassword);
+        String encodedPassword = DigestUtils.md5DigestAsHex(rawPassword.getBytes());
+        user.setPassword(encodedPassword);
         userMapper.insert(user);
     }
     @Override
