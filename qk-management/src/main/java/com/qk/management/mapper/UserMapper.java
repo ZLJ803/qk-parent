@@ -1,6 +1,10 @@
 package com.qk.management.mapper;
 
+import com.qk.domain.user.UserDO;
+import com.qk.dto.user.UserDTO;
 import org.apache.ibatis.annotations.Mapper;
+
+import java.util.List;
 
 /**
  * @author ZLJ
@@ -9,4 +13,5 @@ import org.apache.ibatis.annotations.Mapper;
  */
 @Mapper
 public interface UserMapper {
+    List<UserDO> selectByPage(UserDTO dto);
 }
