@@ -4,11 +4,10 @@ import com.qk.common.PageResult;
 import com.qk.common.Result;
 import com.qk.domain.user.UserDO;
 import com.qk.dto.user.UserDTO;
+import com.qk.entity.User;
 import com.qk.management.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 /**
  * @author ZLJ
@@ -21,6 +20,13 @@ public class UserController {
 
     @Autowired
     private UserService userService;
+
+
+    @PostMapping
+    public Result add(@RequestBody User user){
+        userService.add(user);
+        return Result.success();
+    }
 
     @GetMapping
     public Result list(UserDTO dto){
