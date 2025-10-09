@@ -1,0 +1,63 @@
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.qk.management.mapper.CourseMapper">
+    <insert id="insert">
+        INSERT INTO course(name,subject,target,price,create_time,update_time
+        <if test="description != null and description != ''">
+            ,description
+        </if>
+        ) VALUES(#{name},#{subject},#{target},#{price},#{createTime},#{updateTime}
+        <if test="description != null and description != ''">
+            ,#{description}
+        </if>
+        )
+    </insert>
+    <update id="update" parameterType="com.qk.entity.Course">
+        UPDATE course
+        <set>
+            <if test="name != null and name != ''">
+                name = #{name},
+            </if>
+            <if test="subject != null">
+                subject = #{subject},
+            </if>
+            <if test="price != null">
+                price = #{price},
+            </if>
+            <if test="target != null">
+                target = #{target},
+            </if>
+            <if test="description != null and description != ''">
+                description = #{description},
+            </if>
+            update_time = #{updateTime}
+        </set>
+    </update>
+
+    <select id="count" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM course
+        <where>
+            <if test="name != null and name != ''">
+                name like concat('%',#{name},'%')
+            </if>
+            <if test="subject != null">
+                AND subject = #{subject}
+            </if>
+            <if test="target != null and target != ''">
+                AND target = #{target}
+            </if>
+        </where>
+    </select>
+    <select id="selectByPage" resultType="com.qk.entity.Course">
+        SELECT * FROM course
+        <where>
+            <if test="name != null and name != ''">
+                name like concat('%',#{name},'%')
+            </if>
+            <if test="subject != null">
+                AND subject = #{subject}
+            </if>
+        </where>
+        ORDER BY update_time DESC
+        LIMIT #{offset},#{pageSize}
+    </select>
+</mapper>
