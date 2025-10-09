@@ -30,6 +30,39 @@ public class UserServiceImpl implements UserService {
     private UserMapper userMapper;
 
     private static final String DEFAULT_PASSWORD_SUFIX = "123";
+
+
+    @Override
+    public List<UserDO> getByDept(Integer deptId) {
+        return userMapper.getByDept(deptId);
+    }
+
+    @Override
+    public List<UserDO> getByRole(String roleLabel) {
+        return userMapper.getByRole(roleLabel);
+    }
+
+    @Override
+    public List<UserDO> selectAll() {
+        return userMapper.selectAll();
+    }
+
+    @Override
+    public void deleteById(Integer id) {
+        userMapper.deleteById(id);
+    }
+
+    @Override
+    public void update(User user) {
+        user.setUpdateTime(LocalDateTime.now());
+        userMapper.update(user);
+    }
+
+    @Override
+    public UserDO getById(Integer id) {
+        return userMapper.getById(id);
+    }
+
     @Override
     public void add( User user) {
         boolean hasNull = BeanUtil.hasNullField(user, "id", "password", "roleId", "deptId", "image", "remark", "updateTime", "createTime");

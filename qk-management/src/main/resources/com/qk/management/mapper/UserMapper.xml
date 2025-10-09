@@ -32,6 +32,44 @@
         </if>
         )
     </insert>
+    <update id="update">
+        UPDATE user
+        <set>
+            <if test="username != null and username!=''">
+                username = #{username},
+            </if>
+            <if test="name != null and name!=''">
+                name = #{name},
+            </if>
+            <if test="phone != null and phone!=''">
+                phone = #{phone},
+            </if>
+            <if test="email != null and email!=''">
+                email = #{email},
+            </if>
+            <if test="gender != null">
+                gender = #{gender},
+            </if>
+            <if test="status != null">
+                status = #{status},
+            </if>
+            <if test="deptId != null">
+                dept_id = #{deptId},
+            </if>
+            <if test="roleId != null">
+                role_id = #{roleId},
+            </if>
+            <if test="image != null and image!=''">
+                image = #{image},
+            </if>
+            <if test="remark != null and remark!=''">
+                remark = #{remark},
+            </if>
+            update_time = #{updateTime}
+        </set>
+        WHERE
+            id = #{id}
+    </update>
 
     <select id="selectByPage" resultType="com.qk.domain.user.UserDO" parameterType="com.qk.dto.user.UserDTO">
         SELECT
@@ -56,5 +94,30 @@
                 AND u.dept_id = #{deptId}
             </if>
         </where>
+        ORDER BY u.update_time DESC
+    </select>
+    <select id="getById" resultType="com.qk.domain.user.UserDO">
+        SELECT
+        u.*,
+        d.name AS deptName,
+        r.name AS roleName
+        FROM
+        user AS u
+        LEFT JOIN dept d ON u.dept_id = d.id
+        LEFT JOIN role r ON u.role_id = r.id
+        WHERE
+        u.id = #{id}
+    </select>
+    <select id="getByRole" resultType="com.qk.domain.user.UserDO">
+        SELECT
+        u.*,
+        d.name AS deptName,
+        r.name AS roleName
+        FROM
+        user AS u
+        LEFT JOIN dept d ON u.dept_id = d.id
+        LEFT JOIN role r ON u.role_id = r.id
+        WHERE
+        r.label = #{roleId}
     </select>
 </mapper>
