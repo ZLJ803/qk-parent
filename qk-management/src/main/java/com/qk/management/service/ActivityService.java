@@ -1,0 +1,26 @@
+package com.qk.management.service;
+
+import com.qk.common.PageResult;
+import com.qk.entity.Activity;
+
+/**
+ * @author ZLJ
+ * @date 2025/10/9 14:46
+ * @Description
+ */
+public interface ActivityService {
+
+
+
+    void getByType(Integer type);
+
+    Activity getById(Integer id);
+
+    void update(Activity activity);
+
+    void addActivity(Activity activity);
+
+    void deleteById(Integer id);
+
+    PageResult<Activity> page(Integer channel, Integer type, Integer status, Integer page, Integer pageSize);
+}
