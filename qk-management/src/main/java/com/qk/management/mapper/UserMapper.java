@@ -17,6 +17,9 @@ import java.util.List;
 @SuppressWarnings("all")
 public interface UserMapper {
 
+    @Select("select * from user where username=#{username}")
+    User selectByUsername(String username);
+
     @Select("select * from user where dept_id=#{deptId}")
     List<UserDO> getByDept(Integer deptId);
 

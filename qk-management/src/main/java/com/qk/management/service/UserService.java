@@ -3,7 +3,9 @@ package com.qk.management.service;
 import com.qk.common.PageResult;
 import com.qk.domain.user.UserDO;
 import com.qk.dto.user.UserDTO;
+import com.qk.dto.user.UserLoginDTO;
 import com.qk.entity.User;
+import com.qk.vo.user.UserLoginVO;
 
 import java.util.List;
 
@@ -14,6 +16,9 @@ import java.util.List;
  */
 @SuppressWarnings("all")
 public interface UserService {
+
+
+    UserLoginVO login(UserLoginDTO userLoginDTO);
 
     List<UserDO> getByDept(Integer deptId);
 

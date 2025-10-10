@@ -2,6 +2,7 @@ package com.qk.management.service.impl;
 
 import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.collection.CollectionUtil;
+import cn.hutool.core.util.ObjectUtil;
 import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
 import com.qk.common.PageResult;
@@ -9,9 +10,13 @@ import com.qk.common.enums.ParamEnum;
 import com.qk.common.exception.CommonException;
 import com.qk.domain.user.UserDO;
 import com.qk.dto.user.UserDTO;
+import com.qk.dto.user.UserLoginDTO;
+import com.qk.entity.Role;
 import com.qk.entity.User;
+import com.qk.management.mapper.RoleMapper;
 import com.qk.management.mapper.UserMapper;
 import com.qk.management.service.UserService;
+import com.qk.vo.user.UserLoginVO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.util.DigestUtils;
@@ -19,6 +24,7 @@ import org.springframework.util.DigestUtils;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Objects;
 
 /**
  * @author ZLJ
@@ -31,9 +37,43 @@ public class UserServiceImpl implements UserService {
 
     @Autowired
     private UserMapper userMapper;
+    @Autowired
+    private RoleMapper roleMapper;
 
     private static final String DEFAULT_PASSWORD_SUFIX = "123";
+    private static final Integer USER_STATUS_NORMAL = 1;
+    private static final Integer USER_STATUS_UNNORMAL = 0;
 
+
+    @Override
+    public UserLoginVO login(UserLoginDTO dto) {
+        boolean hasNull = BeanUtil.hasNullField(dto);
+        if(hasNull){
+            CommonException.throwCommonException(ParamEnum.PARAM_ERROR);
+        }
+        User dbUser =userMapper.selectByUsername(dto.getUsername());
+        if (Objects.isNull(dbUser)) {
+            CommonException.throwCommonException(ParamEnum.LOGIN_USER_NOT_EXIST);
+        }
+        if(ObjectUtil.equal(dbUser.getStatus(),USER_STATUS_UNNORMAL)){
+            CommonException.throwCommonException(ParamEnum.LOGIN_USER_STATUS_ERROR);
+        }
+        String userPassword=DigestUtils.md5DigestAsHex(dto.getPassword().getBytes());
+        String encodedPassword = dbUser.getPassword();
+        boolean isChecked = ObjectUtil.equal(userPassword, encodedPassword);
+        if(!isChecked){
+            CommonException.throwCommonException(ParamEnum.LOGIN_PASSWOED_ERROR);
+        }
+        Role role = roleMapper.selectById(dbUser.getRoleId());
+        return UserLoginVO.builder()
+                .id(dbUser.getId())
+                .username(dbUser.getUsername())
+                .name(dbUser.getName())
+                .image(dbUser.getImage())
+                .roleLabel(role.getLabel())
+                //TODO  .token(dbUser.getId().toString())
+                .build();
+    }
 
     @Override
     public List<UserDO> getByDept(Integer deptId) {
