@@ -19,6 +19,7 @@ import java.util.UUID;
  */
 @Slf4j
 @RestController
+@SuppressWarnings("all")
 public class FileHandleController {
     @Autowired
     private AliYunOSSOperators oss;

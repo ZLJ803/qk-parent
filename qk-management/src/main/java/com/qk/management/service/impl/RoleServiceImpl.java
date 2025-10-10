@@ -16,6 +16,7 @@ import java.util.List;
  *@Description
  */
 @Service
+@SuppressWarnings("all")
 public class RoleServiceImpl implements RoleService {
     @Autowired
     private RoleMapper roleMapper;

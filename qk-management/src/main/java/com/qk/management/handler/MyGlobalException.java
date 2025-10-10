@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
  */
 @RestControllerAdvice
 @Slf4j
+@SuppressWarnings("all")
 public class MyGlobalException {
     @ExceptionHandler(value = Exception.class)
     public Result handleException(Exception e){

@@ -16,6 +16,7 @@ import java.util.List;
  * @Description
  */
 @Service
+@SuppressWarnings("all")
 public class ActivityServiceImpl implements ActivityService {
     @Autowired
     private ActivityMapper activityMapper;

@@ -8,6 +8,7 @@ import com.qk.entity.Activity;
  * @date 2025/10/9 14:46
  * @Description
  */
+@SuppressWarnings("all")
 public interface ActivityService {
 
 

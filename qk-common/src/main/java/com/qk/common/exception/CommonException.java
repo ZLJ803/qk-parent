@@ -7,6 +7,7 @@ import com.qk.common.enums.Code;
  * @date 2025/10/10 10:56
  * @Description
  */
+@SuppressWarnings("all")
 public class CommonException extends BaseException {
     public CommonException(Code code) {
         super(code.getMsg());

@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.*;
 @Slf4j
 @RestController
 @RequestMapping("/activities")
+@SuppressWarnings("all")
 public class ActivityController {
     @Autowired
     private ActivityService activityService;

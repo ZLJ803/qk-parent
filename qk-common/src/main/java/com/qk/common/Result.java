@@ -10,6 +10,7 @@ import java.io.Serializable;
  * @Description 后端给前端统一结果响应类
  */
 @Data
+@SuppressWarnings("all")
 public class Result implements Serializable {
     private Integer code; //编码：1成功，0为失败
     private String msg; //信息

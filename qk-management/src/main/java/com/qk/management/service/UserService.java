@@ -12,6 +12,7 @@ import java.util.List;
  * @date 2025/10/7 18:14
  * @Description
  */
+@SuppressWarnings("all")
 public interface UserService {
 
     List<UserDO> getByDept(Integer deptId);

@@ -5,6 +5,7 @@ package com.qk.common.enums;
  * @date 2025/10/10 10:43
  * @Description
  */
+@SuppressWarnings("all")
 public interface Code {
 
     int getCode();

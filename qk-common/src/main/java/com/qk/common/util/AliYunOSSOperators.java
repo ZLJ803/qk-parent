@@ -12,6 +12,7 @@ import java.io.ByteArrayInputStream;
 
 @Slf4j
 @Component
+@SuppressWarnings("all")
 public class AliYunOSSOperators {
 
     @Autowired

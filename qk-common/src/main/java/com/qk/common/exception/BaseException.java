@@ -7,6 +7,7 @@ import com.qk.common.Result;
  * @date 2025/10/10 10:36
  * @Description
  */
+@SuppressWarnings("all")
 public class BaseException extends RuntimeException {
 
     public BaseException() {

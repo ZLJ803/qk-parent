@@ -16,6 +16,7 @@ import java.util.List;
  * @Description
  */
 @Service
+@SuppressWarnings("all")
 public class CourseServiceImpl implements CourseService {
     @Autowired
     private CourseMapper courseMapper;

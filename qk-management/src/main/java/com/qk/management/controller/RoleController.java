@@ -2,7 +2,6 @@ package com.qk.management.controller;
 
 import com.qk.common.PageResult;
 import com.qk.common.Result;
-import com.qk.entity.Dept;
 import com.qk.entity.Role;
 import com.qk.management.service.RoleService;
 import lombok.extern.slf4j.Slf4j;

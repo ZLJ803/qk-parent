@@ -10,6 +10,7 @@ import org.springframework.context.annotation.ComponentScan;
  * @ProjectName
  * @Description
  */
+@SuppressWarnings("all")
 @SpringBootApplication
 @ComponentScan(basePackages = "com.qk")
 public class QkManagementApplication {

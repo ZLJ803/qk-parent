@@ -5,6 +5,7 @@ package com.qk.common.enums;
  * @date 2025/10/10 10:44
  * @Description
  */
+@SuppressWarnings("all")
 public enum ParamEnum implements  Code{
     PARAM_ERROR("参数错误", 10001),
     ;

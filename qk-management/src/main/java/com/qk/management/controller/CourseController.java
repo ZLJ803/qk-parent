@@ -17,6 +17,7 @@ import java.util.List;
  */
 @Slf4j
 @RestController
+@SuppressWarnings("all")
 @RequestMapping("/courses")
 public class CourseController {
     @Autowired

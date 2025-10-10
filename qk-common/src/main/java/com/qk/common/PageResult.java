@@ -13,6 +13,7 @@ import java.util.List;
  */
 @Data
 @Builder
+@SuppressWarnings("All")
 public class PageResult<T> {
     private Integer total;
     private List<T> rows;

@@ -11,6 +11,7 @@ import org.springframework.stereotype.Component;
  */
 @Data
 @Component
+@SuppressWarnings("ALL")
 @ConfigurationProperties(prefix = "aliyun.oss")
 public class AliYunOSSProperties {
     private String endpoint;

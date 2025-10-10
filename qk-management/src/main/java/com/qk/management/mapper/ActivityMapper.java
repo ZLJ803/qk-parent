@@ -13,6 +13,7 @@ import java.util.List;
  * @Description
  */
 @Mapper
+@SuppressWarnings("all")
 public interface ActivityMapper {
 
     @Select("select * from activity where type= #{type}")

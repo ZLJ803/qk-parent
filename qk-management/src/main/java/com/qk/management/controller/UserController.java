@@ -7,7 +7,6 @@ import com.qk.dto.user.UserDTO;
 import com.qk.entity.User;
 import com.qk.management.service.UserService;
 import lombok.extern.slf4j.Slf4j;
-import org.apache.ibatis.annotations.Delete;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 

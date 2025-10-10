@@ -10,6 +10,7 @@ import java.util.List;
  * @date 2025/10/8 13:36
  * @Description
  */
+@SuppressWarnings("all")
 public interface RoleService {
     void addRole(Role role);
 

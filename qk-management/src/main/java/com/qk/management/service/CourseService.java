@@ -10,6 +10,7 @@ import java.util.List;
  * @date 2025/10/9 10:54
  * @Description
  */
+@SuppressWarnings("all")
 public interface CourseService {
 
 

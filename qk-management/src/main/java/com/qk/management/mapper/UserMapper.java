@@ -3,7 +3,6 @@ package com.qk.management.mapper;
 import com.qk.domain.user.UserDO;
 import com.qk.dto.user.UserDTO;
 import com.qk.entity.User;
-import org.apache.ibatis.annotations.Delete;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
 
@@ -15,6 +14,7 @@ import java.util.List;
  * @Description
  */
 @Mapper
+@SuppressWarnings("all")
 public interface UserMapper {
 
     @Select("select * from user where dept_id=#{deptId}")
