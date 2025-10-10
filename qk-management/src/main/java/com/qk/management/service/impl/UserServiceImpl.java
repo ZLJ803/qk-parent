@@ -1,6 +1,7 @@
 package com.qk.management.service.impl;
 
 import cn.hutool.core.bean.BeanUtil;
+import cn.hutool.core.collection.CollectionUtil;
 import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
 import com.qk.common.PageResult;
@@ -49,10 +50,10 @@ public class UserServiceImpl implements UserService {
         return userMapper.selectAll();
     }
 
-    @Override
+    /*@Override
     public void deleteById(Integer id) {
         userMapper.deleteById(id);
-    }
+    }*/
 
     @Override
     public void update(User user) {
@@ -87,5 +88,14 @@ public class UserServiceImpl implements UserService {
                 .total(Long.valueOf(page.getTotal()).intValue())
                 .rows(page.getResult())
                 .build();
+    }
+
+    @Override
+    public void deleteBatch(List<Integer> ids) {
+        boolean isNotEmpty = CollectionUtil.isNotEmpty(ids);
+        if(!isNotEmpty){
+            CommonException.throwCommonException(ParamEnum.PARAM_ERROR);
+        }
+        userMapper.deleteBatch(ids);
     }
 }

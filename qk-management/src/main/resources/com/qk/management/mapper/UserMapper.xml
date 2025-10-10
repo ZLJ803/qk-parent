@@ -70,6 +70,12 @@
         WHERE
             id = #{id}
     </update>
+    <delete id="deleteBatch">
+        DELETE FROM user WHERE id IN
+        <foreach item="id" collection="ids" separator="," open="(" close=")">
+            #{id}
+        </foreach>
+    </delete>
 
     <select id="selectByPage" resultType="com.qk.domain.user.UserDO" parameterType="com.qk.dto.user.UserDTO">
         SELECT

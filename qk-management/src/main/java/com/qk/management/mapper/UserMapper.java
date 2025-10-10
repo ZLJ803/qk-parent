@@ -25,8 +25,8 @@ public interface UserMapper {
     @Select("select * from user")
     List<UserDO> selectAll();
 
-    @Delete("delete from user where id=#{id}")
-    void deleteById(Integer id);
+    /*@Delete("delete from user where id=#{id}")
+    void deleteById(Integer id);*/
 
     void update(User user);
 
@@ -35,4 +35,6 @@ public interface UserMapper {
     void insert(User user);
 
     List<UserDO> selectByPage(UserDTO dto);
+
+    void deleteBatch(List<Integer> ids);
 }

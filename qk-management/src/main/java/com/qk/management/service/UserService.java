@@ -20,7 +20,7 @@ public interface UserService {
 
     List<UserDO> selectAll();
 
-    void deleteById(Integer id);
+    //void deleteById(Integer id);
 
     void update(User user);
 
@@ -29,4 +29,6 @@ public interface UserService {
     void add(User user);
 
     PageResult<UserDO> list(UserDTO dto);
+
+    void deleteBatch(List<Integer> ids);
 }

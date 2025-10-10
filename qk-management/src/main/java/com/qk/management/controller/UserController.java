@@ -7,6 +7,7 @@ import com.qk.dto.user.UserDTO;
 import com.qk.entity.User;
 import com.qk.management.service.UserService;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.ibatis.annotations.Delete;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -25,6 +26,12 @@ public class UserController {
 
     @Autowired
     private UserService userService;
+    @DeleteMapping("/{ids}")
+    public Result deleteBatch(@PathVariable("ids") List<Integer> ids){
+        userService.deleteBatch(ids);
+        log.info("批量删除用户id:{}",ids);
+        return Result.success();
+    }
 
     @GetMapping("/dept/{deptId}")
     public Result getByDept(@PathVariable("deptId") Integer deptId){
@@ -47,12 +54,12 @@ public class UserController {
         return Result.success(list);
     }
 
-    @DeleteMapping("/{id}")
+    /*@DeleteMapping("/{id}")
     public Result deleteById(@PathVariable("id") Integer id){
         userService.deleteById(id);
         log.info("删除用户id:{}",id);
         return Result.success();
-    }
+    }*/
 
 
     @PutMapping
