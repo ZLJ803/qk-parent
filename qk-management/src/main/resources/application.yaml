@@ -11,3 +11,10 @@ mybatis:
   configuration:
     log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
     map-underscore-to-camel-case: true
+
+### 阿里云OSS 配置信息
+aliyun:
+    oss:
+      endpoint: https://oss-cn-hangzhou.aliyuncs.com
+      bucket-name: zlj-java-ai-93
+      region: cn-hangzhou
