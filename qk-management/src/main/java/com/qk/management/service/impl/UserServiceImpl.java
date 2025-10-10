@@ -4,6 +4,8 @@ import cn.hutool.core.bean.BeanUtil;
 import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
 import com.qk.common.PageResult;
+import com.qk.common.enums.ParamEnum;
+import com.qk.common.exception.CommonException;
 import com.qk.domain.user.UserDO;
 import com.qk.dto.user.UserDTO;
 import com.qk.entity.User;
@@ -67,7 +69,7 @@ public class UserServiceImpl implements UserService {
     public void add( User user) {
         boolean hasNull = BeanUtil.hasNullField(user, "id", "password", "roleId", "deptId", "image", "remark", "updateTime", "createTime");
         if(hasNull){
-            throw new RuntimeException("参数错误");
+            CommonException.throwCommonException(ParamEnum.PARAM_ERROR);
         }
         user.setCreateTime(LocalDateTime.now());
         user.setUpdateTime(LocalDateTime.now());

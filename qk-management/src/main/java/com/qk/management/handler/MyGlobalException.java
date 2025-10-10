@@ -1,4 +1,4 @@
-package com.qk.management.exception;
+package com.qk.management.handler;
 
 import com.qk.common.Result;
 import lombok.extern.slf4j.Slf4j;

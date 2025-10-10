@@ -36,6 +36,7 @@
         <jaxb-api.version>2.3.1</jaxb-api.version>
         <javax.activation.version>1.1.1</javax.activation.version>
         <jaxb-runtime.version>2.3.3</jaxb-runtime.version>
+        <spring-boot-starter.version>3.5.5</spring-boot-starter.version>
 
     </properties>
     <!--
@@ -46,6 +47,11 @@
     <!--当springboot 没有管理依赖版本，可以自己在自己的父工程进行管理-->
     <dependencyManagement>
         <dependencies>
+            <dependency>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-starter</artifactId>
+                <version>${spring-boot-starter.version}</version>
+            </dependency>
             <dependency>
                 <groupId>org.mybatis.spring.boot</groupId>
                 <artifactId>mybatis-spring-boot-starter</artifactId>
