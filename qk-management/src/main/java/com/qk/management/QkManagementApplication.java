@@ -2,6 +2,7 @@ package com.qk.management;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.boot.web.servlet.ServletComponentScan;
 import org.springframework.context.annotation.ComponentScan;
 
 /**
@@ -11,6 +12,7 @@ import org.springframework.context.annotation.ComponentScan;
  * @Description
  */
 @SuppressWarnings("all")
+@ServletComponentScan
 @SpringBootApplication
 @ComponentScan(basePackages = "com.qk")
 public class QkManagementApplication {
