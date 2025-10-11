@@ -37,6 +37,7 @@
         <javax.activation.version>1.1.1</javax.activation.version>
         <jaxb-runtime.version>2.3.3</jaxb-runtime.version>
         <spring-boot-starter.version>3.5.5</spring-boot-starter.version>
+        <jjwt.version>0.9.1</jjwt.version>
 
     </properties>
     <!--
@@ -94,6 +95,12 @@
                 <groupId>org.glassfish.jaxb</groupId>
                 <artifactId>jaxb-runtime</artifactId>
                 <version>${jaxb-runtime.version}</version>
+            </dependency>
+            <!--引入JJWT-->
+            <dependency>
+                <groupId>io.jsonwebtoken</groupId>
+                <artifactId>jjwt</artifactId>
+                <version>${jjwt.version}</version>
             </dependency>
         </dependencies>
     </dependencyManagement>

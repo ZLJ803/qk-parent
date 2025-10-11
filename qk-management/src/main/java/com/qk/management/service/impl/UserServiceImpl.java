@@ -8,6 +8,7 @@ import com.github.pagehelper.PageHelper;
 import com.qk.common.PageResult;
 import com.qk.common.enums.ParamEnum;
 import com.qk.common.exception.CommonException;
+import com.qk.common.util.JwtUtil;
 import com.qk.domain.user.UserDO;
 import com.qk.dto.user.UserDTO;
 import com.qk.dto.user.UserLoginDTO;
@@ -23,7 +24,9 @@ import org.springframework.util.DigestUtils;
 
 
 import java.time.LocalDateTime;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 
 /**
@@ -65,13 +68,16 @@ public class UserServiceImpl implements UserService {
             CommonException.throwCommonException(ParamEnum.LOGIN_PASSWOED_ERROR);
         }
         Role role = roleMapper.selectById(dbUser.getRoleId());
+        Map<String,Object> claims=new HashMap<>();
+        claims.put("id",dbUser.getId());
+        claims.put("username",dbUser.getUsername());
         return UserLoginVO.builder()
                 .id(dbUser.getId())
                 .username(dbUser.getUsername())
                 .name(dbUser.getName())
                 .image(dbUser.getImage())
                 .roleLabel(role.getLabel())
-                //TODO  .token(dbUser.getId().toString())
+                .token(JwtUtil.generateToken(claims))
                 .build();
     }
 
