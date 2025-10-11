@@ -15,6 +15,11 @@
 
     <dependencies>
 
+        <dependency>
+            <groupId>com.baomidou</groupId>
+            <artifactId>mybatis-plus-spring-boot3-starter</artifactId>
+        </dependency>
+
         <!--引入项目所需模块-->
         <!--引入通用模块-->
         <dependency>
@@ -34,11 +39,7 @@
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
         </dependency>
-        <!--mybatis起步依赖-->
-        <dependency>
-            <groupId>org.mybatis.spring.boot</groupId>
-            <artifactId>mybatis-spring-boot-starter</artifactId>
-        </dependency>
+
         <!--mysql 驱动依赖-->
         <dependency>
             <groupId>com.mysql</groupId>
@@ -52,11 +53,7 @@
             <scope>test</scope>
         </dependency>
         <!--Mybatis 测试依赖-->
-        <dependency>
-            <groupId>org.mybatis.spring.boot</groupId>
-            <artifactId>mybatis-spring-boot-starter-test</artifactId>
-            <scope>test</scope>
-        </dependency>
+
         <!--导入PageHelper-->
         <dependency>
             <groupId>com.github.pagehelper</groupId>
