@@ -17,6 +17,9 @@ import java.util.List;
 @SuppressWarnings("all")
 public interface UserMapper {
 
+    @Select("select image from user")
+    List<String> getAllImages();
+
     @Select("select * from user where username=#{username}")
     User selectByUsername(String username);
 
