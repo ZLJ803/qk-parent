@@ -38,6 +38,7 @@
         <jaxb-runtime.version>2.3.3</jaxb-runtime.version>
         <spring-boot-starter.version>3.5.5</spring-boot-starter.version>
         <jjwt.version>0.9.1</jjwt.version>
+        <mybatis-spring-boot.version>3.5.8</mybatis-spring-boot.version>
 
     </properties>
     <!--
@@ -49,14 +50,14 @@
     <dependencyManagement>
         <dependencies>
             <dependency>
+                <groupId>com.baomidou</groupId>
+                <artifactId>mybatis-plus-spring-boot3-starter</artifactId>
+                <version>${mybatis-spring-boot.version}</version>
+            </dependency>
+            <dependency>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-starter</artifactId>
                 <version>${spring-boot-starter.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.mybatis.spring.boot</groupId>
-                <artifactId>mybatis-spring-boot-starter</artifactId>
-                <version>${mybatis-spring-boot.version}</version>
             </dependency>
             <dependency>
                 <groupId>com.github.pagehelper</groupId>
@@ -67,11 +68,6 @@
                 <groupId>cn.hutool</groupId>
                 <artifactId>hutool-all</artifactId>
                 <version>${hutool.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>org.mybatis.spring.boot</groupId>
-                <artifactId>mybatis-spring-boot-starter-test</artifactId>
-                <version>${mybatis-spring-boot.version}</version>
             </dependency>
             <!--阿里云OSS依赖-->
             <dependency>
@@ -112,7 +108,6 @@
             <artifactId>lombok</artifactId>
             <version>${lombok.version}</version>
         </dependency>
-
     </dependencies>
 
 </project>
