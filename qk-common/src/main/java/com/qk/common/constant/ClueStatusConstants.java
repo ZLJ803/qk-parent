@@ -1,0 +1,10 @@
+package com.qk.common.constant;
+
+/**
+ * @author ZLJ
+ * @date 2025/10/13 18:45
+ * @Description
+ */
+public class ClueStatusConstants {
+    public static final Integer WAIT_ALLOCATION = 1;
+}
