@@ -17,7 +17,7 @@ import java.util.List;
 public interface ActivityMapper {
 
     @Select("select * from activity where type= #{type}")
-    void getByType(Integer type);
+    List<Activity> getByType(Integer type);
 
     @Select("select * from activity where id= #{id}")
     Activity getById(Integer id);

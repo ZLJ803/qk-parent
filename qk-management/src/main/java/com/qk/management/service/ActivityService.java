@@ -3,6 +3,8 @@ package com.qk.management.service;
 import com.qk.common.PageResult;
 import com.qk.entity.Activity;
 
+import java.util.List;
+
 /**
  * @author ZLJ
  * @date 2025/10/9 14:46
@@ -13,7 +15,7 @@ public interface ActivityService {
 
 
 
-    void getByType(Integer type);
+    List<Activity> getByType(Integer type);
 
     Activity getById(Integer id);
 

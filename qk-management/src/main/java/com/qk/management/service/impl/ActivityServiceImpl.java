@@ -23,8 +23,8 @@ public class ActivityServiceImpl implements ActivityService {
 
 
     @Override
-    public void getByType(Integer type) {
-        activityMapper.getByType(type);
+    public List<Activity> getByType(Integer type) {
+        return activityMapper.getByType(type);
     }
 
     @Override
