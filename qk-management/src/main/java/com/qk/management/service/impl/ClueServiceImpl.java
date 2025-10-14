@@ -11,6 +11,7 @@ import com.qk.common.constant.ClueStatusConstants;
 import com.qk.common.constant.ClueTrackRecordType;
 import com.qk.common.enums.ParamEnum;
 import com.qk.common.exception.CommonException;
+import com.qk.common.util.CurrentUserContextHolders;
 import com.qk.domain.clue.ClueDO;
 import com.qk.domain.user.UserDO;
 import com.qk.dto.clue.ClueDTO;
@@ -70,7 +71,7 @@ public class ClueServiceImpl extends ServiceImpl<ClueMapper, Clue> implements Cl
         // 2.4 设置线索跟进记录状态默认正常跟进 1正常跟进
         clueTrackRecord.setType(ClueTrackRecordType.NORMAL);
         // TODO 设置跟进用户id当前用户，此时当前用户的id还在拦截器中
-        clueTrackRecord.setUserId(2);
+        clueTrackRecord.setUserId(CurrentUserContextHolders.get());
         // 2.4 插入数据到 clue_track_record表
         this.clueTrackRecordMapper.insert(clueTrackRecord);
     }

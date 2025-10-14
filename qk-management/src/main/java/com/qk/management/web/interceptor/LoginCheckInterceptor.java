@@ -1,5 +1,6 @@
 package com.qk.management.web.interceptor;
 
+import com.qk.common.util.CurrentUserContextHolders;
 import com.qk.common.util.JwtUtil;
 import io.jsonwebtoken.Claims;
 import jakarta.servlet.http.HttpServletRequest;
@@ -37,6 +38,7 @@ public class LoginCheckInterceptor implements HandlerInterceptor {
             String username = claims.get("username", String.class);
             log.info("-----用户信息是：{}-----", username);
             Integer id = claims.get("id",Integer.class);
+            CurrentUserContextHolders.set(id);
             log.info("-----用户id是：{}-----", id);
             return true;
         }catch (Exception e){
@@ -44,5 +46,9 @@ public class LoginCheckInterceptor implements HandlerInterceptor {
             response.setStatus(HttpStatus.UNAUTHORIZED.value());
             return false;
         }
+    }
+    @Override
+    public void afterCompletion(HttpServletRequest request, HttpServletResponse response, Object handler, Exception ex) throws Exception {
+        CurrentUserContextHolders.remove();
     }
 }
