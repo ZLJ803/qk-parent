@@ -22,7 +22,7 @@ public interface UserService {
 
     List<UserDO> getByDept(Integer deptId);
 
-    List<UserDO> getByRole(String roleLabel);
+    List<UserDO> listByRole(String roleLabel);
 
     List<UserDO> selectAll();
 

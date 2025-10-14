@@ -23,7 +23,8 @@ public interface UserMapper {
     @Select("select * from user where dept_id=#{deptId}")
     List<UserDO> getByDept(Integer deptId);
 
-    List<UserDO> getByRole(String roleLabel);
+    //@Select("select * from role where label = #{roleLabel}")
+    List<UserDO> listByRole(String roleLabel);
 
     @Select("select * from user")
     List<UserDO> selectAll();

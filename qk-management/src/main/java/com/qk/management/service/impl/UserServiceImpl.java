@@ -87,8 +87,8 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public List<UserDO> getByRole(String roleLabel) {
-        return userMapper.getByRole(roleLabel);
+    public List<UserDO> listByRole(String roleLabel) {
+        return userMapper.listByRole(roleLabel);
     }
 
     @Override

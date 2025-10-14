@@ -25,6 +25,7 @@ public class UserController {
 
     @Autowired
     private UserService userService;
+
     @DeleteMapping("/{ids}")
     public Result deleteBatch(@PathVariable("ids") List<Integer> ids){
         userService.deleteBatch(ids);
@@ -40,8 +41,8 @@ public class UserController {
     }
 
     @GetMapping("/role/{roleLabel}")
-    public Result getByRole(@PathVariable("roleLabel") String roleLabel){
-        List<UserDO> list = userService.getByRole(roleLabel);
+    public Result listByRole(@PathVariable("roleLabel") String roleLabel){
+        List<UserDO> list = userService.listByRole(roleLabel);
         log.info("查询用户角色:{}",roleLabel);
         return Result.success(list);
     }

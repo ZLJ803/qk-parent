@@ -2,6 +2,7 @@ package com.qk.management.controller;
 
 import com.qk.common.PageResult;
 import com.qk.common.Result;
+import com.qk.common.constant.ClueStatusConstants;
 import com.qk.domain.clue.ClueDO;
 import com.qk.dto.clue.ClueDTO;
 import com.qk.dto.clue.ClueListDTO;
@@ -9,6 +10,8 @@ import com.qk.management.service.ClueService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
+
+import java.time.LocalDateTime;
 
 /**
  * @author ZLJ
@@ -22,6 +25,12 @@ import org.springframework.web.bind.annotation.*;
 public class ClueController {
     @Autowired
     private ClueService clueService;
+
+    @PutMapping("/assign/{clueId}/{userId}")
+    public Result updateClueById(@PathVariable("clueId") Integer clueId,@PathVariable("userId") Integer userId){
+        clueService.updateById(ClueDO.builder().id(clueId).userId(userId).updateTime(LocalDateTime.now()).status(ClueStatusConstants.WAIT_FOLLOW_UP).build());
+        return Result.success();
+    }
 
     @GetMapping
     public Result list(ClueListDTO dto){

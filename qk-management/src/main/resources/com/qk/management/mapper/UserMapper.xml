@@ -114,16 +114,11 @@
         WHERE
         u.id = #{id}
     </select>
-    <select id="getByRole" resultType="com.qk.domain.user.UserDO">
-        SELECT
-        u.*,
-        d.name AS deptName,
-        r.name AS roleName
-        FROM
-        user AS u
-        LEFT JOIN dept d ON u.dept_id = d.id
-        LEFT JOIN role r ON u.role_id = r.id
-        WHERE
-        r.label = #{roleId}
+    <select id="listByRole" resultType="com.qk.domain.user.UserDO">
+        SELECT *
+        FROM user
+                 LEFT JOIN role r ON user.role_id = r.id
+        WHERE r.label = #{roleLabel}
+          AND user.status = 1
     </select>
 </mapper>
