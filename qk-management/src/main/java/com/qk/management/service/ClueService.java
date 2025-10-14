@@ -6,6 +6,7 @@ import com.qk.domain.clue.ClueDO;
 import com.qk.dto.clue.ClueDTO;
 import com.qk.dto.clue.ClueListDTO;
 import com.qk.entity.Clue;
+import com.qk.vo.clue.ClueVO;
 
 /**
  * @author ZLJ
@@ -13,6 +14,8 @@ import com.qk.entity.Clue;
  * @Description
  */
 public interface ClueService extends IService<Clue> {
+
+    ClueVO getClueInfoById(Integer id);
 
     PageResult<ClueDO> clueList(ClueListDTO dto);
 

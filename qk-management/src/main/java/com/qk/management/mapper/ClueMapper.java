@@ -15,5 +15,6 @@ import java.util.List;
  */
 @Mapper
 public interface ClueMapper extends BaseMapper<Clue> {
+
     List<ClueDO> selectByPage(ClueListDTO dto);
 }

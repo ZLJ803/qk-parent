@@ -2,6 +2,7 @@ package com.qk.management.service.impl;
 
 import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.util.ObjectUtil;
+import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
@@ -10,12 +11,19 @@ import com.qk.common.constant.ClueStatusConstants;
 import com.qk.common.enums.ParamEnum;
 import com.qk.common.exception.CommonException;
 import com.qk.domain.clue.ClueDO;
+import com.qk.domain.user.UserDO;
 import com.qk.dto.clue.ClueDTO;
 import com.qk.dto.clue.ClueListDTO;
 import com.qk.entity.Clue;
+import com.qk.entity.ClueTrackRecord;
+import com.qk.entity.User;
 import com.qk.management.mapper.ClueMapper;
+import com.qk.management.mapper.ClueTrackRecordMapper;
+import com.qk.management.mapper.UserMapper;
 import com.qk.management.service.ClueService;
+import com.qk.vo.clue.ClueVO;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -30,6 +38,28 @@ import java.util.List;
 @Slf4j
 @Service
 public class ClueServiceImpl extends ServiceImpl<ClueMapper, Clue> implements ClueService {
+    @Autowired
+    private UserMapper userMapper;
+    @Autowired
+    private ClueTrackRecordMapper clueTrackRecordMapper;
+
+    @Override
+    public ClueVO getClueInfoById(Integer id) {
+        Clue clue = this.baseMapper.selectById(id);
+        Integer userId = clue.getUserId();
+        User user = userMapper.selectById(userId);
+        List<ClueTrackRecord> clueTrackRecords = clueTrackRecordMapper.selectList(Wrappers.lambdaQuery(ClueTrackRecord.class)
+                .in(ClueTrackRecord::getClueId, id)
+        );
+        ClueVO clueVO = BeanUtil.copyProperties(clue, ClueVO.class);
+        List<ClueVO.ClueTrackRecordVO> list = clueTrackRecords.stream().map(item -> {
+            ClueVO.ClueTrackRecordVO vo = BeanUtil.copyProperties(item, ClueVO.ClueTrackRecordVO.class);
+            vo.setAssignName(user.getName());
+            return vo;
+        }).toList();
+        clueVO.setTrackRecords( list);
+        return clueVO;
+    }
 
     @Override
     public PageResult<ClueDO> clueList(ClueListDTO dto) {

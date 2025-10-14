@@ -7,6 +7,7 @@ import com.qk.domain.clue.ClueDO;
 import com.qk.dto.clue.ClueDTO;
 import com.qk.dto.clue.ClueListDTO;
 import com.qk.management.service.ClueService;
+import com.qk.vo.clue.ClueVO;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -26,9 +27,20 @@ public class ClueController {
     @Autowired
     private ClueService clueService;
 
+    @GetMapping("/{id}")
+    public Result getClueInfoById(@PathVariable("id") Integer id){
+        ClueVO clueVO = clueService.getClueInfoById(id);
+        return Result.success(clueVO);
+    }
+
     @PutMapping("/assign/{clueId}/{userId}")
     public Result updateClueById(@PathVariable("clueId") Integer clueId,@PathVariable("userId") Integer userId){
-        clueService.updateById(ClueDO.builder().id(clueId).userId(userId).updateTime(LocalDateTime.now()).status(ClueStatusConstants.WAIT_FOLLOW_UP).build());
+        clueService.updateById(ClueDO.builder()
+                .id(clueId)
+                .userId(userId)
+                .updateTime(LocalDateTime.now())
+                .status(ClueStatusConstants.WAIT_FOLLOW_UP)
+                .build());
         return Result.success();
     }
 

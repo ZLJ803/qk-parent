@@ -25,7 +25,7 @@ public class ActivityController {
     public Result getByType(@PathVariable Integer type){
         activityService.getByType(type);
         log.info("查询活动类型:{}",type);
-        return Result.success();
+        return Result.success(activityService.getByType(type));
     }
 
     @GetMapping("/{id}")

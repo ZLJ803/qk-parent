@@ -17,13 +17,16 @@ import java.util.List;
 @SuppressWarnings("all")
 public interface UserMapper {
 
+    @Select("select * from user where id= #{userId}")
+    User selectById(Integer userId);
+
     @Select("select * from user where username=#{username}")
     User selectByUsername(String username);
 
     @Select("select * from user where dept_id=#{deptId}")
     List<UserDO> getByDept(Integer deptId);
-
     //@Select("select * from role where label = #{roleLabel}")
+
     List<UserDO> listByRole(String roleLabel);
 
     @Select("select * from user")
