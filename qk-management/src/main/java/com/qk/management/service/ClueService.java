@@ -5,6 +5,7 @@ import com.qk.common.PageResult;
 import com.qk.domain.clue.ClueDO;
 import com.qk.dto.clue.ClueDTO;
 import com.qk.dto.clue.ClueListDTO;
+import com.qk.dto.clue.UpdateClueInfoDTO;
 import com.qk.entity.Clue;
 import com.qk.vo.clue.ClueVO;
 
@@ -14,6 +15,8 @@ import com.qk.vo.clue.ClueVO;
  * @Description
  */
 public interface ClueService extends IService<Clue> {
+
+    void updateClueInfoById(UpdateClueInfoDTO dto);
 
     ClueVO getClueInfoById(Integer id);
 

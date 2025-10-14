@@ -24,6 +24,7 @@ public class LoginCheckInterceptor implements HandlerInterceptor {
 
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
+        log.info("=========================拦截器处理线程名称是：{}",Thread.currentThread().getName());
         String token = request.getHeader(TOKEN_HEADER_NAME);
         if (Objects.isNull(token)){
             log.info("请求头中没有token");

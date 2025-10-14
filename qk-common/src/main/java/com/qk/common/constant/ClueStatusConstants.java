@@ -8,4 +8,5 @@ package com.qk.common.constant;
 public class ClueStatusConstants {
     public static final Integer WAIT_ALLOCATION = 1;
     public static final Integer WAIT_FOLLOW_UP = 2;
+    public static final Integer FOLLOW_UP = 3;
 }

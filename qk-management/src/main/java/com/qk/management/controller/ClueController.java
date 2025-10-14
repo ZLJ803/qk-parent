@@ -6,6 +6,7 @@ import com.qk.common.constant.ClueStatusConstants;
 import com.qk.domain.clue.ClueDO;
 import com.qk.dto.clue.ClueDTO;
 import com.qk.dto.clue.ClueListDTO;
+import com.qk.dto.clue.UpdateClueInfoDTO;
 import com.qk.management.service.ClueService;
 import com.qk.vo.clue.ClueVO;
 import lombok.extern.slf4j.Slf4j;
@@ -26,6 +27,14 @@ import java.time.LocalDateTime;
 public class ClueController {
     @Autowired
     private ClueService clueService;
+
+    @PutMapping
+    public Result updateClueInfoById(@RequestBody UpdateClueInfoDTO dto) {
+        // TODO 验证每一个请求都会开辟一条线程池中线程处理
+        log.info("=========================Controller 中 方法updateClueInfoById 处理线程名称是：{}",Thread.currentThread().getName());
+        clueService.updateClueInfoById(dto);
+        return Result.success();
+    }
 
     @GetMapping("/{id}")
     public Result getClueInfoById(@PathVariable("id") Integer id){
