@@ -28,6 +28,13 @@ public class ClueController {
     @Autowired
     private ClueService clueService;
 
+
+    @PutMapping("toBusiness/{id}")
+    public Result toBusiness(@PathVariable Integer id) {
+        clueService.toBusiness(id);
+        return Result.success();
+    }
+
     @PutMapping
     public Result updateClueInfoById(@RequestBody UpdateClueInfoDTO dto) {
         // TODO 验证每一个请求都会开辟一条线程池中线程处理

@@ -16,6 +16,8 @@ import com.qk.vo.clue.ClueVO;
  */
 public interface ClueService extends IService<Clue> {
 
+    void toBusiness(Integer id);
+
     void updateClueInfoById(UpdateClueInfoDTO dto);
 
     ClueVO getClueInfoById(Integer id);

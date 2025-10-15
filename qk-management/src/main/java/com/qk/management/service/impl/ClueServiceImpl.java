@@ -7,6 +7,7 @@ import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
 import com.qk.common.PageResult;
+import com.qk.common.constant.BusinessStatusConstants;
 import com.qk.common.constant.ClueStatusConstants;
 import com.qk.common.constant.ClueTrackRecordType;
 import com.qk.common.enums.ParamEnum;
@@ -17,9 +18,11 @@ import com.qk.domain.user.UserDO;
 import com.qk.dto.clue.ClueDTO;
 import com.qk.dto.clue.ClueListDTO;
 import com.qk.dto.clue.UpdateClueInfoDTO;
+import com.qk.entity.Business;
 import com.qk.entity.Clue;
 import com.qk.entity.ClueTrackRecord;
 import com.qk.entity.User;
+import com.qk.management.mapper.BusinessMapper;
 import com.qk.management.mapper.ClueMapper;
 import com.qk.management.mapper.ClueTrackRecordMapper;
 import com.qk.management.mapper.UserMapper;
@@ -46,6 +49,26 @@ public class ClueServiceImpl extends ServiceImpl<ClueMapper, Clue> implements Cl
     private UserMapper userMapper;
     @Autowired
     private ClueTrackRecordMapper clueTrackRecordMapper;
+    @Autowired
+    private BusinessMapper businessMapper;
+
+    @Transactional
+    @Override
+    public void toBusiness(Integer id) {
+        Clue clue = this.baseMapper.selectById(id);
+        clue.setStatus(ClueStatusConstants.CONVERT_TO_BUSINESS);
+        clue.setUpdateTime(LocalDateTime.now());
+        this.baseMapper.updateById(clue);
+        Business business = BeanUtil.copyProperties(clue, Business.class);
+        business.setId(null);
+        business.setCreateTime(LocalDateTime.now());
+        business.setUpdateTime(LocalDateTime.now());
+        business.setNextTime(null);
+        business.setUserId(null);
+        business.setStatus(BusinessStatusConstants.WAIT_ALLOCATION);
+        business.setClueId(id);
+        this.businessMapper.insert(business);
+    }
 
     @Transactional
     @Override
