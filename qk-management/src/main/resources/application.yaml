@@ -22,3 +22,7 @@ aliyun:
       endpoint: https://oss-cn-hangzhou.aliyuncs.com
       bucket-name: zlj-java-ai-93
       region: cn-hangzhou
+
+logging:
+  level:
+    org.springframework.jdbc.support.JdbcTransactionManager: debug
